@@ -1,0 +1,25 @@
+services:
+
+  mysql:
+    image: mysql:8
+    container_name: mysql_db 
+
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: notesdb
+    volumes: 
+      - notes-data:/var/lib/mysql
+
+  notes-app:
+    build: .
+    container_name: notes-app
+     
+    ports: 
+      - "5000:5000"
+
+    depends_on:
+      - mysql 
+
+volumes: 
+  notes-data:
+
